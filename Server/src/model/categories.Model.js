@@ -1,0 +1,19 @@
+import pool from "../config/db.js";
+
+export const createCategory = async (name) => {
+  const result = await pool.query(
+    "INSERT INTO categories (name) VALUES($1) RETURNING *",
+    [name]
+  );
+  return result.rows[0];
+};
+
+export const getAllCategories = async () => {
+  const result = await pool.query("select * from categories");
+  return result.rows;
+};
+
+export const getCategoryById = async (id) => {
+  const result = await pool.query("select * from categories where id=$1", [id]);
+  return result.rows[0];
+};
