@@ -1,27 +1,48 @@
-import{ asyncHandler} from "../middleware/asyncHandler.Middleware.js"
-import { createMenuItem, getAllMenuItems } from "../model/menu.Model.js"
+import { asyncHandler } from "../middleware/asyncHandler.Middleware.js"
+import { createMenuItem, getAllMenuItems, updateMenuItem, deleteMenuItem } from "../model/menu.Model.js"
 
+// 1. Create Controller
 export const createMenuItemController = asyncHandler(async (req, res) => {
-    try {
-        const { name, description, image,category_id } = req.body
-        const menuItem = await createMenuItem({ name, description, image,category_id   })
-        if (!menuItem) {
-            return res.status(400).json({ message: "not created" })
-        }
-        return res.status(201).json({ message: "created done", menuItem: menuItem })
-    } catch (error) {
-        return res.status(500).json({ message: "internal server error" })
+    const { name, description, image, category_id } = req.body;
+    const menuItem = await createMenuItem({ name, description, image, category_id });
+    
+    if (!menuItem) {
+        return res.status(400).json({ success: false, message: "not created" });
     }
-})
+    return res.status(201).json({ success: true, message: "created done", menuItem: menuItem });
+});
 
+// 2. Read All Controller
 export const getAllMenuItemController = asyncHandler(async (req, res) => {
-    try {
-        const menuItem = await getAllMenuItems()
-        if (!menuItem) {
-            return res.status(200).json({ message: "no items yet", menuItem: [] })
-        }
-        return res.status(200).json({ message: "fetch done", menuItem: menuItem })
-    } catch (error) {
-        return res.status(500).json({ message: "internal server error" })
+    const menuItem = await getAllMenuItems();
+    
+    if (!menuItem || menuItem.length === 0) {
+        return res.status(200).json({ success: true, message: "no items yet", menuItem: [] });
     }
-})
+    return res.status(200).json({ success: true, message: "fetch done", menuItem: menuItem });
+});
+
+// 3. Update Controller (الجديد)
+export const updateMenuItemController = asyncHandler(async (req, res) => {
+    const { id } = req.params;
+    const { name, description, image, category_id } = req.body;
+    
+    const updatedItem = await updateMenuItem(id, { name, description, image, category_id });
+    
+    if (!updatedItem) {
+        return res.status(404).json({ success: false, message: "Menu item not found" });
+    }
+    return res.status(200).json({ success: true, message: "updated done", menuItem: updatedItem });
+});
+
+// 4. Delete Controller (الجديد)
+export const deleteMenuItemController = asyncHandler(async (req, res) => {
+    const { id } = req.params;
+    
+    const deletedItem = await deleteMenuItem(id);
+    
+    if (!deletedItem) {
+        return res.status(404).json({ success: false, message: "Menu item not found" });
+    }
+    return res.status(200).json({ success: true, message: "deleted done", menuItem: deletedItem });
+});

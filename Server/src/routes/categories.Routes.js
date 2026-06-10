@@ -5,14 +5,22 @@ import {
   createCategoryController,
   getAllCategoriesController,
   getCategoryByIdController,
+  updateCategoryController,
+  deleteCategoryController,
 } from "../controller/categories.Controller.js";
 import { validate } from "../middleware/validate.Middleware.js";
 import categoriesSchema from "../validation/categories.Validation.js";
 import { globalRateLimit } from "../middleware/ratelimit.Middleware.js";
+
 const route = express.Router();
 
+// Read All
 route.get("/all-categories", getAllCategoriesController);
+
+// Read Single
 route.get("/category/:id", protect, getCategoryByIdController);
+
+// Create
 route.post(
   "/category",
   protect,
@@ -20,6 +28,25 @@ route.post(
   validate(categoriesSchema),
   globalRateLimit,
   createCategoryController,
+);
+
+// Update (الجديد)
+route.put(
+  "/category/:id",
+  protect,
+  // adminOnly,
+  validate(categoriesSchema),
+  globalRateLimit,
+  updateCategoryController
+);
+
+// Delete (الجديد)
+route.delete(
+  "/category/:id",
+  protect,
+  // adminOnly,
+  globalRateLimit,
+  deleteCategoryController
 );
 
 export default route;
