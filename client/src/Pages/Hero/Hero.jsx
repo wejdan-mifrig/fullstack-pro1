@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 import { motion } from 'framer-motion';
+import Footer from '../../Components/Footer/Footer.jsx';
 import Navbar from '../../Components/Navhero/Nav.jsx';
 import heroVideo from '../../assets/video/Hero.mp4';
 import herooVideo from '../../assets/video/Hero2.mp4';
@@ -230,6 +231,7 @@ export default function Hero() {
           </motion.div>
         </Box>
       </Box>
+         <Footer />
     </Box>
   );
 }
