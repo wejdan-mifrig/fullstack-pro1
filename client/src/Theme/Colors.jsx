@@ -1,15 +1,18 @@
-export const Colors = {
-  Primary: "#d88aa5",
-  PrimaryLight: "#f2bfd2",
+import { createTheme } from "@mui/material/styles";
 
-  Secondary: "#4d6645",
-  SecondaryLight: "#6e8765",
+const theme = createTheme({
+  palette: {
+    primary: {
+      main: "#3e4a3a",
+    },
+    secondary: {
+      main: "#f3efe6",
+    },
+    background: {
+      default: "#e5e5e1",
+      paper: "#ffffff",
+    },
+  },
+});
 
-  Background: "#f8f4ee",
-  Surface: "#ffffff",
-
-  Text: "#1c1b18",
-  TextLight: "#6b665d",
-
-  Border: "#e8e0d7",
-};
+export default theme;

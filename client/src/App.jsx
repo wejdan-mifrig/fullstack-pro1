@@ -1,27 +1,32 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import React from "react";
+import { Routes, Route } from "react-router-dom";
+
+import Hero from "./Pages/Hero/Hero.jsx";
+import Contact from "./Pages/Sidpages/Contact.jsx";
+import About from "./Pages/Sidpages/About.jsx";
+import Customerre from "./Pages/Sidpages/Customerre.jsx";
+import Event from "./Pages/Sidpages/Eventde.jsx";
+import Shope from "./Pages/Sidpages/Shope.jsx";
+
+import Wedding from "./Pages/Eventdepages/Wedding.jsx";
+import Birthday from "./Pages/Eventdepages/Birthday.jsx";
+import Graduation from "./Pages/Eventdepages/Graduation.jsx";
+import Newborn from "./Pages/Eventdepages/Newborn.jsx";
+
+import Register from "./Components/Auth/Register.jsx";
+import Login from "./Components/Auth/Login.jsx";
+
+import { Toaster } from "react-hot-toast";
 
 
-
-import Hero from './Pages/Hero/Hero.jsx';
-import Contact from './Pages/Sidpages/Contact.jsx';
-import About from './Pages/Sidpages/About.jsx';
-import Customerre from './Pages/Sidpages/Customerre.jsx';
-import Event from './Pages/Sidpages/Eventde.jsx';
-import Shope from './Pages/Sidpages/Shope.jsx';
-
-import Wedding from './Pages/Eventdepages/Wedding.jsx';
-import Birthday from './Pages/Eventdepages/Birthday.jsx';
-import Graduation from './Pages/Eventdepages/Graduation.jsx';
-import Newborn from './Pages/Eventdepages/Newborn.jsx';
-
-import Register from './Components/Auth/Register.jsx';
-import Login from './Components/Auth/Login.jsx';
+import User from "./Pages/User/User.jsx";
+import Admin from "./Pages/Admin/Admin.jsx";
 
 function App() {
   return (
-    <BrowserRouter>
-     
+    <>
+      {/* Toast */}
+      <Toaster position="top-center" />
 
       <Routes>
         {/* MAIN */}
@@ -44,10 +49,13 @@ function App() {
         {/* AUTH */}
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
-      </Routes>
 
-   
-    </BrowserRouter>
+{/*user and admin pages*/}
+        <Route path="/user" element={<User />} />
+        <Route path="/admin" element={<Admin />} />
+
+      </Routes>
+    </>
   );
 }
 

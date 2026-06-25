@@ -13,7 +13,7 @@ const route = express.Router();
 route.post(
   "/auth/register",
   validate(registerSchema),
-  authRateLimit,
+  
   registerController,
 );
 route.post(

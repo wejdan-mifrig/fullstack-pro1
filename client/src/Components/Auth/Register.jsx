@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Box,
   Paper,
@@ -7,16 +7,40 @@ import {
   Typography,
 } from "@mui/material";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { FcGoogle } from "react-icons/fc";
 import { FaApple } from "react-icons/fa";
 
 import videoBg from "../../assets/video/register.mp4";
-
-const mainColor = "#3e4a3a";
+import { useTheme } from "@mui/material/styles";
+import { useAuth } from "../../Hooks/useAuth.js"; // استيراد الـ Hook الخاص بالـ Auth
 
 export default function Register() {
+  const theme = useTheme();
+  const navigate = useNavigate();
+  const { register } = useAuth(); // جلب دالة الـ register من الـ Hook
+
+  // إدارة حالة مدخلات الفورم بناءً على صورتي image_3.png و image_4.png
+  const [userData, setUserData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
+
+  // دالة التعامل مع إرسال البيانات (Submit)
+  const handleRegister = () => {
+    register(userData);
+    // تفريغ الحقول بعد التسجيل
+    setUserData({
+      name: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+    });
+  };
+
   return (
     <Box
       sx={{
@@ -24,7 +48,7 @@ export default function Register() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        bgcolor: "#f3efe6",
+        bgcolor: theme.palette.secondary.main,
         px: 2,
       }}
     >
@@ -54,7 +78,7 @@ export default function Register() {
               width: "100%",
               height: "100%",
               objectFit: "cover",
-              objectPosition: "center bottom", // 👈 يظهر من تحت ويقص من فوق
+              objectPosition: "center bottom",
               position: "absolute",
               top: 0,
               left: 0,
@@ -67,7 +91,7 @@ export default function Register() {
           sx={{
             flex: 1,
             p: 4,
-            bgcolor: "white",
+            bgcolor: theme.palette.background.paper,
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
@@ -77,47 +101,57 @@ export default function Register() {
             variant="h4"
             sx={{
               fontWeight: "bold",
-              color: mainColor,
+              color: theme.palette.primary.main,
               mb: 2,
             }}
           >
             Create Account
           </Typography>
 
-          {/* SOCIAL */}
           <Typography sx={{ fontSize: 13, mb: 1, color: "#666" }}>
             Sign up with
           </Typography>
 
           <Box sx={{ display: "flex", flexDirection: "column", gap: 1.2 }}>
+            {/* GOOGLE */}
             <Button
-              startIcon={<FcGoogle size={22} />}
+              startIcon={<FcGoogle />}
               fullWidth
               sx={{
                 py: 1,
                 border: "1px solid #ddd",
                 color: "#333",
                 textTransform: "none",
+                borderRadius: "4px",
+                "&:hover": {
+                  border: "1px solid #3e4a3a",
+                  backgroundColor: "rgba(62, 74, 58, 0.05)",
+                },
               }}
             >
               Google
             </Button>
 
+            {/* APPLE */}
             <Button
-              startIcon={<FaApple size={22} />}
+              startIcon={<FaApple />}
               fullWidth
               sx={{
                 py: 1,
                 border: "1px solid #ddd",
                 color: "#333",
                 textTransform: "none",
+                borderRadius: "4px",
+                "&:hover": {
+                  border: "1px solid #3e4a3a",
+                  backgroundColor: "rgba(62, 74, 58, 0.05)",
+                },
               }}
             >
               Apple
             </Button>
           </Box>
 
-          {/* TEXT */}
           <Typography
             sx={{
               mt: 1.5,
@@ -129,19 +163,48 @@ export default function Register() {
             or create an account
           </Typography>
 
-          {/* FORM */}
+          {/* FORM INPUTS */}
           <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5, mt: 2 }}>
-            <TextField label="Full Name" fullWidth size="small" />
-            <TextField label="Email" fullWidth size="small" />
-            <TextField label="Password" type="password" fullWidth size="small" />
-            <TextField label="Confirm Password" type="password" fullWidth size="small" />
+            <TextField 
+              label="Full Name" 
+              fullWidth 
+              size="small" 
+              value={userData.name}
+              onChange={(e) => setUserData({ ...userData, name: e.target.value })}
+            />
+            <TextField 
+              label="Email" 
+              fullWidth 
+              size="small" 
+              value={userData.email}
+              onChange={(e) => setUserData({ ...userData, email: e.target.value })}
+            />
+            <TextField 
+              label="Password" 
+              type="password" 
+              fullWidth 
+              size="small" 
+              value={userData.password}
+              onChange={(e) => setUserData({ ...userData, password: e.target.value })}
+            />
+            <TextField 
+              label="Confirm Password" 
+              type="password" 
+              fullWidth 
+              size="small" 
+              value={userData.confirmPassword}
+              onChange={(e) => setUserData({ ...userData, confirmPassword: e.target.value })}
+            />
 
             <Button
               variant="contained"
+              onClick={handleRegister} // تفعيل دالة الإرسال عند الضغط
               sx={{
                 mt: 1,
-                bgcolor: mainColor,
-                "&:hover": { bgcolor: "#2f3a2e" },
+                bgcolor: theme.palette.primary.main,
+                "&:hover": {
+                  bgcolor: "#2f3a2e",
+                },
                 py: 1,
               }}
             >
@@ -153,7 +216,7 @@ export default function Register() {
               <Link
                 to="/login"
                 style={{
-                  color: mainColor,
+                  color: theme.palette.primary.main,
                   fontWeight: "bold",
                   textDecoration: "none",
                 }}
