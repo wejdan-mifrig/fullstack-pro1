@@ -17,12 +17,11 @@ export default function Footer() {
         overflow: 'hidden',
       }}
     >
-      {/* LOGO */}
       <Typography
         sx={{
           fontFamily: "'Cormorant Garamond', serif",
           fontSize: { xs: '3rem', md: '5rem' },
-          color: '#000',
+          color: '#3e4a3a',
           textAlign: 'center',
           mb: 5,
           fontWeight: 600,
@@ -30,14 +29,14 @@ export default function Footer() {
           animation: 'glow 3s ease-in-out infinite',
           '@keyframes glow': {
             '0%': {
-              textShadow: '0 0 5px rgba(0,0,0,.1)',
+              textShadow: '0 0 5px #3e4a3a',
             },
             '50%': {
               textShadow:
-                '0 0 20px rgba(0,0,0,.25), 0 0 40px rgba(0,0,0,.15)',
+                '0 0 20px rgba(0,0,0,.25), 0 0 40px #3e4a3a',
             },
             '100%': {
-              textShadow: '0 0 5px rgba(0,0,0,.1)',
+              textShadow: '0 0 5px #3e4a3a',
             },
           },
         }}
@@ -45,7 +44,6 @@ export default function Footer() {
         Flora
       </Typography>
 
-      {/* SOCIAL ICONS */}
       <Box
         sx={{
           display: 'flex',
@@ -59,7 +57,7 @@ export default function Footer() {
           href="https://facebook.com"
           target="_blank"
           sx={{
-            color: '#000',
+            color: '#3e4a3a',
             fontSize: '1.4rem',
             transition: '.3s',
             '&:hover': {
@@ -76,7 +74,7 @@ export default function Footer() {
           href="https://instagram.com"
           target="_blank"
           sx={{
-            color: '#000',
+            color: '#3e4a3a',
             fontSize: '1.4rem',
             transition: '.3s',
             '&:hover': {
@@ -93,7 +91,7 @@ export default function Footer() {
           href="https://wa.me/"
           target="_blank"
           sx={{
-            color: '#000',
+            color: '#3e4a3a',
             fontSize: '1.4rem',
             transition: '.3s',
             '&:hover': {
@@ -106,11 +104,10 @@ export default function Footer() {
         </Box>
       </Box>
 
-      {/* LOCATION */}
       <Typography
         sx={{
           textAlign: 'center',
-          color: '#111',
+          color: '#3e4a3a',
           fontSize: '.9rem',
           letterSpacing: 2,
           mb: 2,
@@ -120,11 +117,10 @@ export default function Footer() {
         Irbid, Jordan
       </Typography>
 
-      {/* COPYRIGHT */}
       <Typography
         sx={{
           textAlign: 'center',
-          color: '#333',
+          color: '#3e4a3a',
           fontSize: '.8rem',
           letterSpacing: 1,
         }}

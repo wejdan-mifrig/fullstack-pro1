@@ -32,3 +32,13 @@ CREATE TABLE IF NOT EXISTS menu (
         FOREIGN KEY (category_id)
         REFERENCES categories(id)
 );
+
+
+CREATE TABLE public.messages (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  message TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+

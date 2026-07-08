@@ -45,7 +45,6 @@ export default function Navbar() {
 
   return (
     <>
-      {/* TOP NAV */}
       <AppBar
         position="absolute"
         elevation={0}
@@ -92,7 +91,6 @@ export default function Navbar() {
         </Toolbar>
       </AppBar>
 
-      {/* DRAWER */}
       <Drawer
         anchor="left"
         open={open}
@@ -112,7 +110,6 @@ export default function Navbar() {
             flexDirection: 'column',
           }}
         >
-          {/* HEADER */}
           <Box
             sx={{
               display: 'flex',
@@ -140,7 +137,6 @@ export default function Navbar() {
             </IconButton>
           </Box>
 
-          {/* LINKS */}
           {navItems.map((item, index) => (
             <motion.div
               key={item.label}
@@ -184,7 +180,6 @@ export default function Navbar() {
                   ))}
               </Box>
 
-              {/* EVENT TYPES */}
               {item.label === 'EVENT DECORATION' && eventsOpen && (
                 <Box sx={{ ml: 3, mb: 2 }}>
                   {eventTypes.map((event) => (
@@ -212,7 +207,6 @@ export default function Navbar() {
 
           <Box sx={{ flexGrow: 1 }} />
 
-          {/* AUTH BUTTONS */}
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <Box
               onClick={() => handleNav('/register')}
@@ -242,7 +236,6 @@ export default function Navbar() {
             </Box>
           </Box>
 
-          {/* FOOTER */}
           <Box sx={{ mt: 4 }}>
             <Typography sx={{ fontSize: '.75rem', color: '#8a8479' }}>
               Luxury Floral Design

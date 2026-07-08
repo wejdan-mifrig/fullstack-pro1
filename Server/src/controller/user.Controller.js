@@ -4,18 +4,14 @@ import {
   getUserByEmail,
   deleteUser,
   updateUserInfo,
+  createUser,
 } from "../model/user.Model.js";
+
+import bcrypt from "bcrypt";
 
 export const getAllUsersController = async (req, res) => {
   try {
     const users = await getAllUsers();
-
-    if (users.length === 0) {
-      return res.status(200).json({
-        message: "No Users Yet",
-        users: [],
-      });
-    }
 
     return res.status(200).json({
       message: "Users fetched successfully",
@@ -31,10 +27,6 @@ export const getAllUsersController = async (req, res) => {
 export const getUserByIdController = async (req, res) => {
   try {
     const userId = req.params.id;
-
-    if (!userId) {
-      return res.status(400).json({ message: "No user chosen" });
-    }
 
     const user = await getUserById(userId);
 
@@ -93,7 +85,7 @@ export const deleteUserController = async (req, res) => {
 export const updateUserInfoController = async (req, res) => {
   try {
     const userId = req.params.id;
-    const { email, name } = req.body;
+    const { email, name, role, password } = req.body;
 
     const existedUser = await getUserById(userId);
 
@@ -101,16 +93,61 @@ export const updateUserInfoController = async (req, res) => {
       return res.status(404).json({ message: "User not found" });
     }
 
-    const userInfo = {
+    let hashedPassword = existedUser.password;
+
+    if (password && password.trim() !== "") {
+      hashedPassword = await bcrypt.hash(password, 10);
+    }
+
+    const updatedUser = await updateUserInfo(userId, {
       name: name || existedUser.name,
       email: email || existedUser.email,
-    };
-
-    const updatedUser = await updateUserInfo(userId, userInfo);
+      role: role || existedUser.role,
+      password: hashedPassword,
+    });
 
     return res.status(200).json({
       message: "Updated successfully",
       user: updatedUser,
+    });
+
+  } catch (error) {
+    return res.status(500).json({
+      message: error.message,
+    });
+  }
+};
+
+export const createUserController = async (req, res) => {
+  try {
+    const { name, email, password, role } = req.body;
+
+    if (!name || !email || !password) {
+      return res.status(400).json({
+        message: "Name, email and password are required",
+      });
+    }
+
+    const existingUser = await getUserByEmail(email);
+
+    if (existingUser) {
+      return res.status(400).json({
+        message: "Email already exists",
+      });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const user = await createUser({
+      name,
+      email,
+      password: hashedPassword,
+      role: role || "user",
+    });
+
+    return res.status(201).json({
+      message: "User created successfully",
+      user,
     });
   } catch (error) {
     return res.status(500).json({

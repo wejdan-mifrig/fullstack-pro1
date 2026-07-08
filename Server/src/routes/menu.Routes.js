@@ -13,16 +13,16 @@ import {
 
 const route = express.Router()
 
-// Create
+
 route.post("/menu", protect, adminOnly, globalRateLimit, validate(menuSchema), createMenuItemController)
 
-// Read All
-route.get('/all-menu', protect, getAllMenuItemController)
 
-// Update (الجديد)
+route.get('/all-menu', getAllMenuItemController)
+
+
 route.put("/menu/:id", protect, adminOnly, globalRateLimit, validate(menuSchema), updateMenuItemController)
 
-// Delete (الجديد)
+
 route.delete("/menu/:id", protect, adminOnly, globalRateLimit, deleteMenuItemController)
 
 export default route

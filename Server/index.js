@@ -9,46 +9,37 @@ import authRoutes from "./src/routes/auth.Routes.js";
 import userRoutes from "./src/routes/user.Routes.js";
 import categoryRoutes from "./src/routes/categories.Routes.js";
 import menuRoutes from "./src/routes/menu.Routes.js";
-
+import messagesRoutes from "./src/routes/messages.Routes.js";
 import { errorHandler } from "./src/middleware/errorHandler.Middleware.js";
 
 dotenv.config();
 
 const app = express();
 
-/* =======================
-   SECURITY & MIDDLEWARE
-======================= */
+
 app.use(helmet());
 
-app.use(cors({
+app.use(
+  cors({
     origin: "http://localhost:5173",
     credentials: true,
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"]
-}));
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+  }),
+);
 
 app.use(cookieParser());
 app.use(bodyParser.json());
-app.use(express.urlencoded({ extended: true }));
 
-/* =======================
-   ROUTES
-======================= */
 app.use("/api", authRoutes);
 app.use("/api", userRoutes);
 app.use("/api", categoryRoutes);
 app.use("/api", menuRoutes);
+app.use("/api/messages", messagesRoutes);
 
-/* =======================
-   ERROR HANDLER (LAST)
-======================= */
 app.use(errorHandler);
 
-/* =======================
-   SERVER START
-======================= */
-const port = process.env.PORT || 5000;
+const port = process.env.PORT || 3000;
 
 app.listen(port, () => {
-    console.log(`server running on port ${port}`);
+  console.log(`server running on port ${port}`);
 });

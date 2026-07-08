@@ -1,27 +1,33 @@
 import toast from "react-hot-toast";
 import api from "../api.js";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 export const useAuth = () => {
   const navigate = useNavigate();
 
+  const [user, setUser] = useState({});
+
   const login = async (userData) => {
     try {
+      console.log(userData);
+
       const res = await api.post("/auth/login", userData);
+
+      setUser(res.data.user);
 
       toast.success(res.data.message || "Logged in successfully!", {
         style: {
           border: "1px solid #713200",
           padding: "16px",
-          color: "#713200",
+          color: "text.primary",
         },
         iconTheme: {
-          primary: "#713200",
+          primary: "success.main",
           secondary: "#FFFAEE",
         },
       });
 
-      // حفظ بيانات المستخدم إذا أردت استخدامها لاحقًا
       localStorage.setItem("user", JSON.stringify(res.data.user));
       localStorage.setItem("token", res.data.accessToken);
 
@@ -34,22 +40,21 @@ export const useAuth = () => {
       }
     } catch (error) {
       const data = error?.response?.data;
+      console.log(error);
 
       toast.error(
-        data?.errors?.[0] ||
-          data?.message ||
-          "Something went wrong",
+        data?.errors?.[0] || data?.message || "Something went wrong",
         {
           style: {
             border: "1px solid #713200",
             padding: "16px",
-            color: "#713200",
+            color: "error.main",
           },
           iconTheme: {
-            primary: "#713200",
+            primary: "error.main",
             secondary: "#FFFAEE",
           },
-        }
+        },
       );
     }
   };
@@ -62,10 +67,10 @@ export const useAuth = () => {
         style: {
           border: "1px solid #713200",
           padding: "16px",
-          color: "#713200",
+          color: "text.primary",
         },
         iconTheme: {
-          primary: "#713200",
+          primary: "success.main",
           secondary: "#FFFAEE",
         },
       });
@@ -75,23 +80,34 @@ export const useAuth = () => {
       const data = error?.response?.data;
 
       toast.error(
-        data?.errors?.[0] ||
-          data?.message ||
-          "Something went wrong",
+        data?.errors?.[0] || data?.message || "Something went wrong",
         {
           style: {
             border: "1px solid #713200",
             padding: "16px",
-            color: "#713200",
+            color: "error.main",
           },
           iconTheme: {
-            primary: "#713200",
+            primary: "error.main",
             secondary: "#FFFAEE",
           },
-        }
+        },
       );
     }
   };
 
-  return { login, register };
+  const authorizedUser = async () => {
+    try {
+      const res = await api.get("/auth/me");
+      setUser(res.data.user);
+    } catch (error) {
+    }
+  };
+
+  return {
+    login,
+    register,
+    user,
+    authorizedUser,
+  };
 };

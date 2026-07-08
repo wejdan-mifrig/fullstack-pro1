@@ -18,7 +18,6 @@ export const getCategoryById = async (id) => {
   return result.rows[0];
 };
 
-// 3. Update (الجديد)
 export const updateCategory = async (id, name) => {
   const result = await pool.query(
     "UPDATE categories SET name = $1 WHERE id = $2 RETURNING *",
@@ -27,7 +26,6 @@ export const updateCategory = async (id, name) => {
   return result.rows[0];
 };
 
-// 4. Delete (الجديد)
 export const deleteCategory = async (id) => {
   const result = await pool.query("DELETE FROM categories WHERE id = $1 RETURNING *", [id]);
   return result.rows[0];

@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 
 export const generateAccessTokens = (user) => {
-  console.log("232= ", process.env.JWT_SECRET);
+
 
   return jwt.sign(
     {
@@ -10,7 +10,7 @@ export const generateAccessTokens = (user) => {
       role: user.role,
     },
     process.env.JWT_SECRET,
-    { expiresIn: "15m" },
+    { expiresIn: "6h" },
   );
 };
 

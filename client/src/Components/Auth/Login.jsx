@@ -7,18 +7,17 @@ import {
   Typography,
 } from "@mui/material";
 import { motion } from "framer-motion";
-import { Link, useNavigate } from "react-router-dom"; // تم إضافة useNavigate هنا
+import { Link, useNavigate } from "react-router-dom"; 
 
 import { FcGoogle } from "react-icons/fc";
 import { FaApple } from "react-icons/fa";
 
-import {useAuth} from "../../Hooks/useAuth"; // استيراد الـ Hook بناءً على مسار مشروعك في الصورة
+import {useAuth} from "../../Hooks/useAuth"; 
 import videoBg from "../../assets/video/login.mp4";
 
 const mainColor = "#3e4a3a";
 
 export default function Login() {
-  // --- اللوجيك المستخرج من الصور ---
   const navigate = useNavigate();
   const { login } = useAuth();
   
@@ -34,7 +33,6 @@ export default function Login() {
       password: "",
     });
   };
-  // --------------------------------
 
   return (
     <Box
@@ -61,7 +59,6 @@ export default function Login() {
           overflow: "hidden",
         }}
       >
-        {/* VIDEO */}
         <Box sx={{ flex: 1, position: "relative" }}>
           <video
             src={videoBg}
@@ -80,7 +77,6 @@ export default function Login() {
           />
         </Box>
 
-        {/* FORM */}
         <Box
           sx={{
             flex: 1,
@@ -139,7 +135,6 @@ export default function Login() {
           </Typography>
 
           <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5, mt: 2 }}>
-            {/* ربط حقل الإيميل بالـ State والـ onChange */}
             <TextField 
               label="Email" 
               fullWidth 
@@ -148,7 +143,6 @@ export default function Login() {
               onChange={(e) => setUserData({ ...userData, email: e.target.value })}
             />
             
-            {/* ربط حقل الباسورد بالـ State والـ onChange */}
             <TextField 
               label="Password" 
               type="password" 
@@ -158,7 +152,6 @@ export default function Login() {
               onChange={(e) => setUserData({ ...userData, password: e.target.value })}
             />
 
-            {/* ربط الزر بـ دالة handleLogin */}
             <Button
               variant="contained"
               onClick={handleLogin}

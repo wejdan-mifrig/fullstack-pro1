@@ -14,14 +14,13 @@ import { FaApple } from "react-icons/fa";
 
 import videoBg from "../../assets/video/register.mp4";
 import { useTheme } from "@mui/material/styles";
-import { useAuth } from "../../Hooks/useAuth.js"; // استيراد الـ Hook الخاص بالـ Auth
+import { useAuth } from "../../Hooks/useAuth.js"; 
 
 export default function Register() {
   const theme = useTheme();
   const navigate = useNavigate();
-  const { register } = useAuth(); // جلب دالة الـ register من الـ Hook
+  const { register } = useAuth(); 
 
-  // إدارة حالة مدخلات الفورم بناءً على صورتي image_3.png و image_4.png
   const [userData, setUserData] = useState({
     name: "",
     email: "",
@@ -29,10 +28,8 @@ export default function Register() {
     confirmPassword: "",
   });
 
-  // دالة التعامل مع إرسال البيانات (Submit)
   const handleRegister = () => {
     register(userData);
-    // تفريغ الحقول بعد التسجيل
     setUserData({
       name: "",
       email: "",
@@ -66,7 +63,6 @@ export default function Register() {
           overflow: "hidden",
         }}
       >
-        {/* VIDEO */}
         <Box sx={{ flex: 1, position: "relative" }}>
           <video
             src={videoBg}
@@ -86,7 +82,6 @@ export default function Register() {
           />
         </Box>
 
-        {/* FORM */}
         <Box
           sx={{
             flex: 1,
@@ -113,7 +108,6 @@ export default function Register() {
           </Typography>
 
           <Box sx={{ display: "flex", flexDirection: "column", gap: 1.2 }}>
-            {/* GOOGLE */}
             <Button
               startIcon={<FcGoogle />}
               fullWidth
@@ -132,7 +126,6 @@ export default function Register() {
               Google
             </Button>
 
-            {/* APPLE */}
             <Button
               startIcon={<FaApple />}
               fullWidth
@@ -163,7 +156,6 @@ export default function Register() {
             or create an account
           </Typography>
 
-          {/* FORM INPUTS */}
           <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5, mt: 2 }}>
             <TextField 
               label="Full Name" 
@@ -198,7 +190,7 @@ export default function Register() {
 
             <Button
               variant="contained"
-              onClick={handleRegister} // تفعيل دالة الإرسال عند الضغط
+              onClick={handleRegister} 
               sx={{
                 mt: 1,
                 bgcolor: theme.palette.primary.main,

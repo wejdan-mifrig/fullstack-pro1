@@ -14,13 +14,13 @@ import { globalRateLimit } from "../middleware/ratelimit.Middleware.js";
 
 const route = express.Router();
 
-// Read All
+
 route.get("/all-categories", getAllCategoriesController);
 
-// Read Single
+
 route.get("/category/:id", protect, getCategoryByIdController);
 
-// Create
+
 route.post(
   "/category",
   protect,
@@ -30,7 +30,7 @@ route.post(
   createCategoryController,
 );
 
-// Update (الجديد)
+
 route.put(
   "/category/:id",
   protect,
@@ -40,7 +40,7 @@ route.put(
   updateCategoryController
 );
 
-// Delete (الجديد)
+
 route.delete(
   "/category/:id",
   protect,

@@ -7,19 +7,55 @@ import {
   getUserByEmailController,
   getUserByIdController,
   updateUserInfoController,
+  createUserController,
 } from "../controller/user.Controller.js";
+
 import { globalRateLimit } from "../middleware/ratelimit.Middleware.js";
+
 const route = express.Router();
 
-route.get("/all-users", protect, adminOnly, getAllUsersController);
-route.get("/user-email/:email", protect, getUserByEmailController);
-route.get("/user-id/:id", protect, getUserByIdController);
-route.delete("/user/delete/:id", protect, deleteUserController);
+
+route.get(
+  "/all-users",
+  protect,
+  adminOnly,
+  getAllUsersController
+);
+
+route.get(
+  "/user-email/:email",
+  protect,
+  adminOnly,
+  getUserByEmailController
+);
+
+route.get(
+  "/user-id/:id",
+  protect,
+  adminOnly,
+  getUserByIdController
+);
+
+route.post(
+  "/user/create",
+  protect,
+  adminOnly,
+  createUserController
+);
+
 route.put(
   "/user/update/:id",
   protect,
+  adminOnly,
   globalRateLimit,
-  updateUserInfoController,
+  updateUserInfoController
+);
+
+route.delete(
+  "/user/delete/:id",
+  protect,
+  adminOnly,
+  deleteUserController
 );
 
 export default route;

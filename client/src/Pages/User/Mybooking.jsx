@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 
-export default function Shop() {
+export default function Mybooking() {
   return (
     <Box
       sx={{
@@ -9,7 +9,7 @@ export default function Shop() {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        bgcolor: '#1c1b18', // لون خلفية داكن ليتناسب مع موقعك
+        bgcolor: '#1c1b18', 
       }}
     >
       <Typography
@@ -20,7 +20,7 @@ export default function Shop() {
           fontSize: { xs: '3rem', md: '6rem' },
         }}
       >
-        HELLOs
+        HELLO Aedrfghjki
       </Typography>
     </Box>
   );

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 
-export default function Admin() {
+export default function Myprofile() {
   return (
     <Box
       sx={{
@@ -9,7 +9,7 @@ export default function Admin() {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        bgcolor: '#1c1b18', // لون خلفية داكن ليتناسب مع موقعك
+        bgcolor: '#1c1b18', 
       }}
     >
       <Typography
@@ -20,7 +20,7 @@ export default function Admin() {
           fontSize: { xs: '3rem', md: '6rem' },
         }}
       >
-        HELLO Admin
+        HELLO Aasdfhjmkk
       </Typography>
     </Box>
   );

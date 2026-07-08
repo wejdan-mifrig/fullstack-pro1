@@ -1,7 +1,7 @@
 import rateLimit from "express-rate-limit";
 
 export const globalRateLimit = rateLimit({
-  windowMs: 60 * 1000 * 15, // milliseconds => 15 minutes
+  windowMs: 60 * 1000 * 15, 
   limit: 10,
   message: {
     success: false,
@@ -13,7 +13,7 @@ export const globalRateLimit = rateLimit({
 });
 
 export const authRateLimit = rateLimit({
-  windowMs: 60 * 1000 * 15, // milliseconds => 15 minutes
+  windowMs: 60 * 1000 * 15, 
   limit: 3,
   message: {
     success: false,

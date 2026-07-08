@@ -9,7 +9,7 @@ export default function Event() {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        bgcolor: '#1c1b18', // لون خلفية داكن ليتناسب مع موقعك
+        bgcolor: '#1c1b18', 
       }}
     >
       <Typography

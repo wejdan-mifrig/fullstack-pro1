@@ -9,17 +9,22 @@ import AuthProvider from "./Context/AuthContext.jsx";
 
 
 import { ThemeProvider } from "@mui/material/styles";
-import theme from "../src/Theme/Colors.jsx";
 
+import  MenuProvider from './Context/MenuContext.jsx';
+import CategoriesProvider from './Context/CategoriesContext.jsx';
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <ThemeProvider theme={theme}>
+  
       <BrowserRouter>
         <AuthProvider>
-          <CssBaseline />
-          <App />
+          <CategoriesProvider>
+            <MenuProvider>
+              <CssBaseline />
+              <App />
+            </MenuProvider>
+          </CategoriesProvider>
         </AuthProvider>
       </BrowserRouter>
-    </ThemeProvider>
+   
   </React.StrictMode>
 );

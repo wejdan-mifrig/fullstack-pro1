@@ -7,14 +7,12 @@ import {
     deleteCategory 
 } from "../model/categories.Model.js"
 
-// 1. Create Controller
 export const createCategoryController = asyncHandler(async (req, res) => {
     const { name } = req.body;
     const category = await createCategory(name);
     return res.status(201).json({ message: "created", category: category });
 });
 
-// 2. Read All Controller
 export const getAllCategoriesController = asyncHandler(async (req, res) => {
     const categories = await getAllCategories();
     if (categories.length === 0) {
@@ -23,7 +21,6 @@ export const getAllCategoriesController = asyncHandler(async (req, res) => {
     return res.status(200).json({ message: "categories", categories: categories });
 });
 
-// 3. Read Single Controller
 export const getCategoryByIdController = asyncHandler(async (req, res) => {
     const { id } = req.params;
     const category = await getCategoryById(id);
@@ -33,7 +30,6 @@ export const getCategoryByIdController = asyncHandler(async (req, res) => {
     return res.status(200).json({ message: "category", category: category });
 });
 
-// 4. Update Controller (الجديد)
 export const updateCategoryController = asyncHandler(async (req, res) => {
     const { id } = req.params;
     const { name } = req.body;
@@ -45,7 +41,6 @@ export const updateCategoryController = asyncHandler(async (req, res) => {
     return res.status(200).json({ message: "updated done", category: updatedCategory });
 });
 
-// 5. Delete Controller (الجديد)
 export const deleteCategoryController = asyncHandler(async (req, res) => {
     const { id } = req.params;
     

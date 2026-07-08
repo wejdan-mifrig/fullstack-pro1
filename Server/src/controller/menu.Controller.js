@@ -1,7 +1,6 @@
 import { asyncHandler } from "../middleware/asyncHandler.Middleware.js"
 import { createMenuItem, getAllMenuItems, updateMenuItem, deleteMenuItem } from "../model/menu.Model.js"
 
-// 1. Create Controller
 export const createMenuItemController = asyncHandler(async (req, res) => {
     const { name, description, image, category_id } = req.body;
     const menuItem = await createMenuItem({ name, description, image, category_id });
@@ -12,7 +11,6 @@ export const createMenuItemController = asyncHandler(async (req, res) => {
     return res.status(201).json({ success: true, message: "created done", menuItem: menuItem });
 });
 
-// 2. Read All Controller
 export const getAllMenuItemController = asyncHandler(async (req, res) => {
     const menuItem = await getAllMenuItems();
     
@@ -22,7 +20,6 @@ export const getAllMenuItemController = asyncHandler(async (req, res) => {
     return res.status(200).json({ success: true, message: "fetch done", menuItem: menuItem });
 });
 
-// 3. Update Controller (الجديد)
 export const updateMenuItemController = asyncHandler(async (req, res) => {
     const { id } = req.params;
     const { name, description, image, category_id } = req.body;
@@ -35,7 +32,6 @@ export const updateMenuItemController = asyncHandler(async (req, res) => {
     return res.status(200).json({ success: true, message: "updated done", menuItem: updatedItem });
 });
 
-// 4. Delete Controller (الجديد)
 export const deleteMenuItemController = asyncHandler(async (req, res) => {
     const { id } = req.params;
     

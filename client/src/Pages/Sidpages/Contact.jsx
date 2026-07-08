@@ -1,146 +1,181 @@
-import React from 'react';
-import {
-  Box,
-  Typography,
-  TextField,
-  Button,
-} from '@mui/material';
+import React, { useState } from "react";
+import { Box, Typography, TextField, Button, Slide } from "@mui/material";
+import toast from "react-hot-toast";
+import api from "../../api.js";
+
+import Navbar from "../../Components/Navhero/Nav.jsx";
+import Footer from "../../Components/Footer/footer.jsx";
+import userVideo from "../../assets/video/userco.mp4";
 
 export default function Contact() {
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!form.name || !form.email || !form.message) {
+      return toast.error("All fields are required");
+    }
+
+    try {
+      setLoading(true);
+      await api.post("/messages", form);
+      toast.success("Message sent successfully");
+
+      setForm({ name: "", email: "", message: "" });
+    } catch (err) {
+      toast.error(err.response?.data?.error || "Something went wrong");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <Box
-      sx={{
-        minHeight: '100vh',
-        bgcolor: '#f4f1ea',
-        px: { xs: 3, md: 12 },
-        py: 12,
-      }}
-    >
-      <Box
-        sx={{
-          maxWidth: '700px',
-          mx: 'auto',
-          textAlign: 'center',
+    <Box sx={{ minHeight: "100vh", position: "relative" }}>
+
+    
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          zIndex: 0,
         }}
       >
-        <Typography
-          sx={{
-            fontFamily: "'Cormorant Garamond', serif",
-            fontSize: { xs: '3rem', md: '5rem' },
-            color: '#1c1b18',
-            mb: 2,
-          }}
-        >
-          Contact Us
-        </Typography>
+        <source src={userVideo} type="video/mp4" />
+      </video>
 
-        <Typography
-          sx={{
-            color: '#7a7468',
-            mb: 6,
-            fontSize: '1rem',
-            lineHeight: 1.8,
-          }}
-        >
-          We would love to hear from you. Whether you are planning
-          a wedding, birthday, graduation, or any special event,
-          our floral designers are ready to create something
-          unforgettable.
-        </Typography>
+    
+      <Box
+        sx={{
+          position: "fixed",
+          inset: 0,
+          background: "rgba(0,0,0,0.45)",
+          zIndex: 1,
+        }}
+      />
 
+      <Box sx={{ position: "relative", zIndex: 2, minHeight: "100vh" }}>
+
+        <Box sx={{ position: "relative", zIndex: 3 }}>
+          <Navbar />
+        </Box>
+
+       
         <Box
-          component="form"
           sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 3,
+            minHeight: "calc(100vh - 120px)",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            px: 2,
+            py: { xs: 10, md: 14 },
           }}
         >
-          <TextField
-            label="Full Name"
-            variant="outlined"
-            fullWidth
-          />
 
-          <TextField
-            label="Email Address"
-            variant="outlined"
-            fullWidth
-          />
+          
+         
+            <Box
+              sx={{
+                width: "100%",
+                maxWidth: 500,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                px: 4,
+                py: 5,
+                borderRadius: "20px",
+                background: "rgba(255,255,255,0.08)",
+                boxShadow: "0 15px 40px rgba(0,0,0,.35)",
+              }}
+            >
+              <Typography
+                sx={{
+                  color: "#f4f1ea",
+                  fontFamily: "'Cormorant Garamond', serif",
+                  fontSize: { xs: "2.6rem", md: "4rem" },
+                  mb: 4,
+                }}
+              >
+                Contact Us
+              </Typography>
 
-          <TextField
-            label="Phone Number"
-            variant="outlined"
-            fullWidth
-          />
+              <Box
+                component="form"
+                onSubmit={handleSubmit}
+                sx={{ width: "100%", display: "flex", flexDirection: "column", gap: 2 }}
+              >
+                <TextField
+                  name="name"
+                  value={form.name}
+                  onChange={handleChange}
+                  placeholder="Your Name"
+                  fullWidth
+                  sx={{ bgcolor: "rgba(255,255,255,.92)", borderRadius: 2 }}
+                />
 
-          <TextField
-            label="Your Message"
-            multiline
-            rows={6}
-            variant="outlined"
-            fullWidth
-          />
+                <TextField
+                  name="email"
+                  value={form.email}
+                  onChange={handleChange}
+                  placeholder="Your Email"
+                  fullWidth
+                  sx={{ bgcolor: "rgba(255,255,255,.92)", borderRadius: 2 }}
+                />
 
-          <Button
-            sx={{
-              bgcolor: '#1c1b18',
-              color: '#fff',
-              py: 1.8,
-              letterSpacing: 3,
+                <TextField
+                  name="message"
+                  value={form.message}
+                  onChange={handleChange}
+                  placeholder="Your Message"
+                  multiline
+                  rows={5}
+                  fullWidth
+                  sx={{ bgcolor: "rgba(255,255,255,.92)", borderRadius: 2 }}
+                />
 
-              '&:hover': {
-                bgcolor: '#000',
-              },
-            }}
-          >
-            SEND MESSAGE
-          </Button>
+            <Button
+  type="submit"
+  disabled={loading}
+  sx={{
+    mt: 1,
+    bgcolor: "#3e4a3a",
+    color: "#f4f1ea",
+    py: 1.7,
+    borderRadius: 2,
+    fontWeight: 600,
+    textTransform: "none",
+    "&:hover": {
+      bgcolor: "#2f3a2f", 
+      transform: "translateY(-2px)",
+    },
+  }}
+>
+  {loading ? "Sending..." : "Send Message"}
+</Button>
+              </Box>
+            </Box>
+         
         </Box>
 
-        <Box sx={{ mt: 10 }}>
-          <Typography
-            sx={{
-              fontSize: '1.1rem',
-              color: '#1c1b18',
-              mb: 1,
-            }}
-          >
-            Email
-          </Typography>
-
-          <Typography sx={{ color: '#7a7468', mb: 4 }}>
-            hello@flora.com
-          </Typography>
-
-          <Typography
-            sx={{
-              fontSize: '1.1rem',
-              color: '#1c1b18',
-              mb: 1,
-            }}
-          >
-            Phone
-          </Typography>
-
-          <Typography sx={{ color: '#7a7468', mb: 4 }}>
-            +962 7X XXX XXXX
-          </Typography>
-
-          <Typography
-            sx={{
-              fontSize: '1.1rem',
-              color: '#1c1b18',
-              mb: 1,
-            }}
-          >
-            Location
-          </Typography>
-
-          <Typography sx={{ color: '#7a7468' }}>
-            Irbid, Jordan
-          </Typography>
-        </Box>
+        <Footer />
       </Box>
     </Box>
   );
